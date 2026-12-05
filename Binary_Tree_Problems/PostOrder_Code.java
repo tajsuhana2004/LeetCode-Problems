@@ -1,3 +1,16 @@
+/* Question Number: 145
+   Binary Tree Post Order Traversal
+
+Given the root of a binary tree, return the postorder traversal of its nodes' values.
+
+Example 1:
+
+Input: root = [1,null,2,3]
+
+Output: [3,2,1]
+*/
+
+
 package BinaryTree;
 
 public class PostOrder_Code {
@@ -30,25 +43,6 @@ public class PostOrder_Code {
             return newNode;
         }
 
-        // Preorder
-        public static void preorder(Node root) {
-            if (root == null) {
-                return;
-            }
-            System.out.print(root.data + " ");
-            preorder(root.left);
-            preorder(root.right);
-        }
-
-        // Inorder
-        public static void inorder(Node root) {
-            if (root == null) {
-                return;
-            }
-            inorder(root.left);
-            System.out.print(root.data + " ");
-            inorder(root.right);
-        }
 
         // Postorder Traversal
         public static void postorder(Node root) {
