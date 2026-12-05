@@ -1,3 +1,15 @@
+/* Question Number: 94
+   Binary Tree Inorder Traversal
+   
+Given the root of a binary tree, return the inorder traversal of its nodes' values.
+
+Example 1:
+
+Input: root = [1,null,2,3]
+
+Output: [1,3,2]*/
+
+
 package BinaryTree;
 
 public class InOrder_Code {
@@ -30,16 +42,7 @@ public class InOrder_Code {
             return newNode;
         }
 
-        // Preorder
-        public static void preorder(Node root) {
-            if (root == null) {
-                return;
-            }
-            System.out.print(root.data + " ");
-            preorder(root.left);
-            preorder(root.right);
-        }
-
+       
         // Inorder Traversal
         public static void inorder(Node root) {
             if (root == null) {
