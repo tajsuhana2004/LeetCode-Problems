@@ -1,0 +1,54 @@
+Given two integer arrays preorder and inorder where preorder is the preorder traversal of a binary tree and inorder is the inorder traversal of the same tree, 
+construct and return the binary tree.
+
+Example 1:
+
+
+Input: preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]
+Output: [3,9,20,null,null,15,7]
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    int preIndex = 0;
+    HashMap<Integer, Integer> map = new HashMap<>();
+
+    public TreeNode buildTree(int[] preorder, int[] inorder) {
+        // Inorder me value -> index store kar lo, baar-baar dhoondna na pade
+        for (int i = 0; i < inorder.length; i++) {
+            map.put(inorder[i], i);
+        }
+        return build(preorder, inorder, 0, inorder.length - 1);
+    }
+
+    private TreeNode build(int[] preorder, int[] inorder, int inStart, int inEnd) {
+        if (inStart > inEnd) return null;
+
+        // 1. Preorder se Root lo
+        int rootVal = preorder[preIndex++];
+        TreeNode root = new TreeNode(rootVal);
+
+        // 2. Inorder me Root ki jagah dhoondo
+        int inIndex = map.get(rootVal);
+
+        // 3. Pehle Left banao, fir Right banao
+        // (Preorder me Left pehle aata hai, isliye Left pehle)
+        root.left = build(preorder, inorder, inStart, inIndex - 1);
+        root.right = build(preorder, inorder, inIndex + 1, inEnd);
+
+        return root;
+    }
+}
